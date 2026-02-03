@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec; /* Light pink background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* The cute bear/cat image */
+        .gif-container img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #e91e63; /* Pink color */
+            color: white;
+            font-weight: bold;
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        #no-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Success Message Styling */
+        .success-message {
+            display: none; /* Hidden by default */
+        }
+        
+        .success-message h1 {
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/wUJJ0UKFpzAAAAAi/peach-and-goma-peach.gif" alt=“Batman”>
+        </div>
+        
+        <h1>Batman will you be my valentine?</h1>
+        
+        <div class="btn-group">
+            <button id="yes-btn" onclick="acceptProposal()">Yes</button>
+            <button id="no-btn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div class="container success-message" id="success-card">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/wUJJ0UKFpzAAAAAi/peach-and-goma-peach.gif" alt="Celebration">
+        </div>
+        <h1>YAY! 🎉</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no-btn");
+        const yesBtn = document.getElementById("yes-btn");
+        const mainCard = document.getElementById("main-card");
+        const successCard = document.getElementById("success-card");
+
+        // Function to move the "No" button
+        function moveButton() {
+            // Get the window width and height
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        // Function when "Yes" is clicked
+        function acceptProposal() {
+            // Hide the question card
+            mainCard.style.display = "none";
+            // Show the success card
+            successCard.style.display = "block";
+            
+            // Optional: Launch confetti (requires a library) or play sound
+            playAudio();
+        }
+
+        // Optional: Play the song from the video
+        function playAudio() {
+             // Note: Modern browsers block auto-play, so this works after the click interaction
+             var audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // Replace with your own MP3 link
+             audio.play();
+        }
+    </script>
+</body>
+</html>
